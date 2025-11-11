@@ -1,0 +1,129 @@
+imagePullSecrets: []
+
+# Access-Control-Allow-Origin value, e.g. https://app.mydomain.com
+# This is used by browsers to ensure a backend resource is not
+# accessed by a malicious domain. It is a strict and important check
+# that should not be skipped in production. Leaving the default
+# value effectively opens an attack surface well known to hackers. 
+corsHeader: "*"
+
+prometheus:
+  enabled: false
+
+app:
+  image: thavlik/alignmentanalyzer:latest
+  imagePullPolicy: Always
+  logLevel: debug
+  replicas: 1
+  resources: {}
+
+acidsync:
+  image: thavlik/acidsync:latest
+  imagePullPolicy: Always
+  replicas: 1
+  logLevel: debug
+  resources: {}
+
+needlesv:
+  image: thavlik/needlesv:latest
+  imagePullPolicy: Always
+  logLevel: debug
+  replicas: 1
+  resources: {}
+
+mirbasesv:
+  image: thavlik/mirbasesv:latest
+  imagePullPolicy: Always
+  logLevel: debug
+  replicas: 1
+  resources: {}
+
+gateway:
+  corsHeader: "*" # Access-Control-Allow-Origin value, e.g. https://app.mydomain.com
+  image: thavlik/gateway:latest
+  imagePullPolicy: Always
+  replicas: 1
+  logLevel: debug
+  resources: {}
+
+redis:
+  enabled: false
+  username:
+    value: ""
+  password:
+    value: ""
+  host:
+    value: ""
+  port:
+    value: ""
+
+db:
+  # Configure the database for all microservices.
+  # Both mongo and postgres are supported, but
+  # postgres is required to run a local keycloak
+  # instance. Synergistic combinations include
+  # Mongo+Cognito and Postgres+KeyCloak
+  driver: "" # mongo | postgres
+  postgres:
+    host:
+      value: ""
+    port:
+      value: ""
+    database:
+      value: ""
+    username:
+      value: ""
+    password:
+      value: ""
+    sslmode:
+      value: ""
+    ca:
+      value: ""
+  mongo:
+    host:
+      value: ""
+    dbName:
+      value: ""
+    authSource:
+      value: ""
+    username:
+      value: ""
+    password:
+      value: ""
+
+iam:
+  # Configure identity & access management for
+  # the backend. This feature is optional, both
+  # AWS Cognito and KeyCloak are supported. Not
+  # specifying a driver will disable RBAC, thus
+  # allowing access to the public API without
+  # login.
+  driver: "" # keycloak | cognito
+  cognito:
+    region: us-east-1
+    userPoolId:
+      value: ""
+    clientId:
+      value: ""
+    clientSecret:
+      value: ""
+    accessKeyId:
+      value: ""
+    secretAccessKey:
+      value: ""
+  keycloak:
+    # to use an external keycloak instance, set enabled=false
+    # and set the endpoint to the external keycloak endpoint
+    enabled: false
+    endpoint: "http://{{ .Release.Name }}-keycloak:8080"
+    realm: ""
+    clientId: null
+    clientSecret: null
+    admin:
+      realm: master
+      username: null
+      password: null
+    image: thavlik/keycloak:latest
+    imagePullPolicy: Always
+    replicas: 1
+    resources: {}

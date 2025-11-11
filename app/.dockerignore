@@ -1,0 +1,14 @@
+build/
+.dart_tool/
+.idea/
+.vs_code/
+android/
+ios/
+macos/
+windows/
+linux/
+test/
+*.log
+*.fasta
+*.txt
+*.md

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-acidsync
+  labels:
+    app: {{ .Release.Name }}-acidsync
+spec:
+  type: ClusterIP
+  selector:
+    app: {{ .Release.Name }}-acidsync
+  ports:
+  - name: http
+    port: 80

@@ -1,0 +1,66 @@
+db:
+  driver: postgres
+  postgres:
+    host:
+      valueFrom:
+        secretKeyRef:
+          name: postgres-cred
+          key: host
+    port:
+      valueFrom:
+        secretKeyRef:
+          name: postgres-cred
+          key: port
+    database:
+      valueFrom:
+        secretKeyRef:
+          name: postgres-cred
+          key: database
+    username:
+      valueFrom:
+        secretKeyRef:
+          name: postgres-cred
+          key: username
+    password:
+      valueFrom:
+        secretKeyRef:
+          name: postgres-cred
+          key: password
+    sslmode:
+      valueFrom:
+        secretKeyRef:
+          name: postgres-cred
+          key: sslmode
+    ca:
+      valueFrom:
+        secretKeyRef:
+          name: postgres-cred
+          key: ca
+iam:
+  driver: keycloak
+  keycloak:
+    enabled: false
+    realm: aa
+    endpoint: http://keycloak-service.keycloak.svc.cluster.local:8080
+    clientId:
+      valueFrom:
+        secretKeyRef:
+          name: keycloak-cred
+          key: clientid
+    clientSecret:
+      valueFrom:
+        secretKeyRef:
+          name: keycloak-cred
+          key: clientsecret
+    admin:
+      realm: master
+      username:
+        valueFrom:
+          secretKeyRef:
+            name: keycloak-cred
+            key: username
+      password:
+        valueFrom:
+          secretKeyRef:
+            name: keycloak-cred
+            key: password

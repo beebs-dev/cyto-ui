@@ -1,0 +1,72 @@
+SequenceDb(
+          children: {
+            'Gm17168': SequenceDb(
+              children: {
+                'lpcr': SequenceDb(
+                  sequences: [
+                    Sequence(
+                      id: 'Gm17168/lpcr/311-Gm17168',
+                      type: SequenceType.dna,
+                      data: 'GTCCACATCCTAGTTCCCATGGCT',
+                    ),
+                    Sequence(
+                      id: 'Gm17168/lpcr/313-Gm17168',
+                      type: SequenceType.dna,
+                      data:
+                          'TAGTTCCCATGGCTCAGGAAGAGCCAGTGTGGTCCTCCGAATGACCACGTAGGAGATGCT',
+                    ),
+                    Sequence(
+                      id: 'Gm17168/lpcr/314-Gm17168',
+                      type: SequenceType.dna,
+                      data: 'TCATGAAGGTCATTCCAGCCGTGAGCATCTCCTACG',
+                    ),
+                    Sequence(
+                      id: 'Gm17168/lpcr/315-Gm17168',
+                      type: SequenceType.dna,
+                      data:
+                          'GGAATGACCTTCATGAAGTTGGGGGCAATGCCCCGGTAGAGGCCCCATACACCCTCCTGG',
+                    ),
+                    Sequence(
+                      id: 'Gm17168/lpcr/316-Gm17168',
+                      type: SequenceType.dna,
+                      data: 'GGGTCTACTTCGACACATCCTGTCCCAGGAGGGTGT',
+                    ),
+                    Sequence(
+                      id: 'Gm17168/lpcr/317-Gm17168',
+                      type: SequenceType.dna,
+                      data:
+                          'GTCGAAGTAGACCCACCATGGAGACCTGCGGGCCACCCTCAATGGAGGCTGGAGGTGGTT',
+                    ),
+                    Sequence(
+                      id: 'Gm17168/lpcr/318-Gm17168',
+                      type: SequenceType.dna,
+                      data: 'AGCTGTTATTCAAAACAGGCTTCCAACCACCTCCAG',
+                    ),
+                    Sequence(
+                      id: 'Gm17168/lpcr/319-Gm17168',
+                      type: SequenceType.dna,
+                      data:
+                          'CCTGTTTTGAATAACAGCTCAAGTTACTGGCAGGCCCAGAAGTGCCACAATGTTGTCTGT',
+                    ),
+                    Sequence(
+                      id: 'Gm17168/lpcr/320-Gm17168',
+                      type: SequenceType.dna,
+                      data: 'CAAAAGTACAGGGAAGTACCACAGACAACATTGTGG',
+                    ),
+                    Sequence(
+                      id: 'Gm17168/lpcr/321-Gm17168',
+                      type: SequenceType.dna,
+                      data:
+                          'ACTTCCCTGTACTTTTGACACCACTGAACTCTCAGGCCGATAAGTTACGTGGGAGCAGGT',
+                    ),
+                    Sequence(
+                      id: 'Gm17168/lpcr/322-Gm17168',
+                      type: SequenceType.dna,
+                      data: 'CTTGGGTTCCACCTGCTCCCAC',
+                    ),
+                  ],
+                ),
+              },
+            ),
+          },
+        );

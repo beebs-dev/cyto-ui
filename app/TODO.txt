@@ -1,0 +1,12 @@
+when hovering over main sequence, show all seqs at full opacity + show the same base pair highlighted 
+visually show the sticky ends
+range selection
+    main sequence
+    oligos
+make the highlight indicator during resize work properly. You can grab onto the 5' section and the indicator will not be helpful.
+    force the highlight during resize?
+right click on dead area to create oligo, optionally from a range selection
+WD-40 my chair
+highlight in red areas of the seq that aren't covered by oligos
+
+right click to create default length oligos, test for exceptions

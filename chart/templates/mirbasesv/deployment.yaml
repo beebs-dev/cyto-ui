@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-mirbasesv
+spec:
+  replicas: {{ .Values.mirbasesv.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-mirbasesv
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-mirbasesv
+    spec:
+    {{- if .Values.imagePullSecrets }}
+      imagePullSecrets:
+{{ toYaml .Values.imagePullSecrets | indent 10 }}
+    {{- end }}
+      containers:
+      - name: server
+        imagePullPolicy: {{ .Values.mirbasesv.imagePullPolicy }}
+        image: {{ .Values.mirbasesv.image }}
+    {{- if .Values.mirbasesv.resources }}
+        resources:
+{{ toYaml .Values.mirbasesv.resources | indent 10 }}
+    {{- end }}
+        command:
+          - mirbasesv
+          - server
+        {{- if .Values.prometheus.enabled }}
+          - --metrics-port
+          - "2112"
+        {{- end }}
+        ports:
+        - containerPort: 80
+          name: http
+      {{- if .Values.prometheus.enabled }}
+        - containerPort: 2112
+          protocol: TCP
+          name: metrics
+      {{- end }}
+        env:
+        - name: CORS_HEADER
+          value: {{ quote .Values.corsHeader }}
+        - name: LOG_LEVEL
+          value: {{ .Values.mirbasesv.logLevel }}
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 80
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 80

@@ -1,0 +1,7 @@
+app/
+chart/
+keycloak/
+scripts/
+secrets/
+.gitignore
+README.md
